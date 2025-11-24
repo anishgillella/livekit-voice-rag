@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Helper script to check LiveKit worker status
+
+echo "🔍 LiveKit Cloud Worker Status"
+echo "================================"
+echo ""
+echo "📊 Understanding Workers:"
+echo ""
+echo "1. Each 'python main.py dev' run = 1 new worker registered"
+echo "2. Workers stay registered for ~30-60 seconds after process dies"
+echo "3. Only ONE worker handles each room connection"
+echo "4. LiveKit Cloud load-balances between available workers"
+echo ""
+echo "⚠️  Current Situation:"
+echo "   - You have 26+ workers from previous runs"
+echo "   - Some are still 'Ready' and can be assigned"
+echo "   - Even dead processes show as 'Ready' until timeout"
+echo ""
+echo "✅ Best Practices:"
+echo "   1. Always use Ctrl+C to stop agent (graceful shutdown)"
+echo "   2. Wait 1-2 minutes between restarts"
+echo "   3. Only run ONE agent server at a time"
+echo "   4. Check LiveKit Cloud dashboard to see active workers"
+echo ""
+echo "🔧 To Clean Up:"
+echo "   - Wait 1-2 minutes for workers to auto-disconnect"
+echo "   - Or restart with only ONE agent running"
+echo "   - Workers will disappear when LiveKit Cloud detects they're dead"
+echo ""
+

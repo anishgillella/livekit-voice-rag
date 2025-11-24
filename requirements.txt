@@ -1,0 +1,16 @@
+livekit
+livekit-agents
+livekit-agents[deepgram]
+livekit-agents[elevenlabs]
+livekit-plugins-openai
+livekit-plugins-silero
+chromadb
+langchain
+langchain-openai
+langchain-community
+langchain-core
+langchain-text-splitters
+langchain-chroma
+pymupdf
+python-dotenv
+
