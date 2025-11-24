@@ -1,7 +1,6 @@
 """Voice agent with RAG capabilities."""
 import logging
 from livekit.agents import llm, voice
-from livekit.plugins import deepgram, elevenlabs, openai, silero
 from rag_system import RAGSystem
 
 logger = logging.getLogger(__name__)

@@ -106,7 +106,8 @@ async def entrypoint(ctx: JobContext):
     # Log remote participants before starting
     logger.info(f"Remote participants before start: {len(ctx.room.remote_participants)}")
     for participant in ctx.room.remote_participants.values():
-        logger.info(f"  - Remote participant: {participant.identity}, audio tracks: {len(participant.audio_tracks)}")
+        audio_track_count = sum(1 for tp in participant.track_publications.values() if tp.kind == rtc.TrackKind.KIND_AUDIO)
+        logger.info(f"  - Remote participant: {participant.identity}, audio tracks: {audio_track_count}")
     
     await session.start(
         room=ctx.room,
